@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tiny · varianty landing page</title>
+<meta name="description" content="Varianty UVP a landing page pro Tiny chatboti launch 11. 5. 2026." />
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #F6F5F0;
+    --bg-tertiary: #EEEDE6;
+    --text-primary: #1A1A1A;
+    --text-secondary: #5C5B56;
+    --text-tertiary: #8A8884;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.16);
+    --accent: #1D9E75;
+    --accent-dark: #0F6E56;
+    --accent-bg: #E1F5EE;
+    --accent-student: #5DCAA5;
+    --accent-warn: #F0997B;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-weight: 500; margin: 0; letter-spacing: -0.01em; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* Dashboard chrome */
+  .dash-header {
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .dash-header-top {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 24px 12px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .dash-title { display: flex; align-items: center; gap: 12px; }
+  .dash-logo {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500;
+  }
+  .dash-title-main { font-size: 14px; font-weight: 500; line-height: 1.2; }
+  .dash-title-sub { color: var(--text-secondary); font-size: 12px; line-height: 1.2; margin-top: 2px; }
+
+  /* Tabs — hlavní způsob, jak přepínat varianty */
+  .dash-tabs-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .dash-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dash-tabs::-webkit-scrollbar { display: none; }
+  .dash-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    border-radius: 0;
+    white-space: nowrap;
+    font-family: inherit;
+    line-height: 1.2;
+    margin-bottom: -0.5px;
+  }
+  .dash-tab-num {
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 12px; font-weight: 500;
+    flex: 0 0 auto;
+  }
+  .dash-tab-label { font-weight: 400; }
+  .dash-tab:hover:not(.active) { color: var(--text-primary); }
+  .dash-tab:hover:not(.active) .dash-tab-num { background: var(--bg-secondary); color: var(--text-primary); }
+  .dash-tab.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+  }
+  .dash-tab.active .dash-tab-label { font-weight: 500; }
+  .dash-tab.active .dash-tab-num {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* Variant meta strip */
+  .variant-meta {
+    max-width: 860px;
+    margin: 28px auto 0;
+    padding: 18px 24px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .variant-meta-label {
+    font-size: 11px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .variant-meta-value { font-size: 13px; color: var(--text-primary); line-height: 1.4; }
+
+  /* Landing page mockup */
+  .lp {
+    max-width: 860px;
+    margin: 20px auto 60px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .lp-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; border-bottom: 0.5px solid var(--border);
+  }
+  .lp-logo { display: flex; align-items: center; gap: 8px; }
+  .lp-logo-mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: var(--accent); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500;
+  }
+  .lp-logo-text { font-size: 15px; font-weight: 500; }
+  .lp-logo-sub { font-size: 14px; color: var(--text-tertiary); }
+  .lp-nav-links { display: flex; gap: 20px; font-size: 13px; color: var(--text-secondary); }
+
+  .lp-hero { padding: 56px 24px 40px; text-align: center; }
+  .lp-hero-badge {
+    display: inline-block; font-size: 12px;
+    color: var(--accent-dark); background: var(--accent-bg);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .lp-hero h1 {
+    font-size: 34px; line-height: 1.15; letter-spacing: -0.02em;
+    margin: 0 auto 16px; max-width: 560px;
+  }
+  .lp-hero h1.quote-hero {
+    font-family: ui-serif, 'Iowan Old Style', 'Palatino', Georgia, serif;
+    font-weight: 400; font-style: italic; font-size: 32px;
+  }
+  .lp-hero p {
+    font-size: 16px; line-height: 1.6;
+    color: var(--text-secondary);
+    max-width: 500px; margin: 0 auto 28px;
+  }
+  .lp-cta-row {
+    display: flex; justify-content: center; gap: 14px;
+    align-items: center; flex-wrap: wrap;
+  }
+  .lp-cta-primary {
+    background: var(--text-primary); color: var(--bg);
+    border: none; padding: 12px 22px;
+    border-radius: var(--radius);
+    font-size: 14px; font-weight: 500;
+  }
+  .lp-cta-meta { font-size: 13px; color: var(--text-tertiary); }
+
+  /* Preview block (classroom panel) */
+  .lp-preview { padding: 12px 24px 48px; }
+  .lp-preview-frame {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .lp-preview-label { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; }
+  .lp-preview-title { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+  .lp-preview-grid { display: flex; gap: 4px; flex-wrap: wrap; }
+  .lp-preview-cell { width: 10px; height: 10px; border-radius: 2px; }
+  .c-green { background: var(--accent); }
+  .c-mid   { background: var(--accent-student); }
+  .c-warn  { background: var(--accent-warn); }
+  .c-idle  { background: var(--border-strong); }
+
+  .lp-preview-msgs { display: flex; flex-direction: column; gap: 6px; }
+  .lp-preview-msg {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    align-self: flex-start;
+    max-width: 95%;
+  }
+  .lp-preview-msg strong { color: var(--text-primary); font-weight: 500; }
+
+  /* Preview frame variants */
+  .lp-preview-frame.split { grid-template-columns: 1fr 1fr; }
+  .lp-preview-frame.single { grid-template-columns: 1fr; }
+
+  /* Legend */
+  .lp-preview-legend {
+    grid-column: 1 / -1;
+    display: flex; gap: 16px;
+    font-size: 11px; color: var(--text-tertiary);
+    flex-wrap: wrap;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 0.5px solid var(--border);
+  }
+  .lp-legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .lp-legend-swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* V2: Status list */
+  .lp-status-list { display: flex; flex-direction: column; gap: 5px; }
+  .lp-status-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px;
+    background: var(--bg);
+    border-radius: var(--radius);
+    font-size: 12px;
+  }
+  .lp-status-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+  .lp-status-name { font-weight: 500; color: var(--text-primary); flex: 0 0 auto; }
+  .lp-status-desc { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* V2: Zoom conversation */
+  .lp-zoom { display: flex; flex-direction: column; gap: 5px; }
+  .lp-zoom-msg {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    font-size: 12px;
+    max-width: 90%;
+    line-height: 1.45;
+  }
+  .lp-zoom-msg.student { align-self: flex-start; }
+  .lp-zoom-msg.bot { align-self: flex-end; background: var(--accent-bg); border-color: transparent; color: var(--accent-dark); }
+  .lp-zoom-note {
+    background: #FAEEDA;
+    border-left: 2px solid #EF9F27;
+    padding: 7px 10px;
+    font-size: 11px;
+    color: #854F0B;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    align-self: flex-start;
+    max-width: 90%;
+    margin-top: 2px;
+  }
+  .lp-zoom-note strong { color: #633806; font-weight: 500; }
+
+  /* V3: Form */
+  .lp-form { display: flex; flex-direction: column; gap: 8px; }
+  .lp-form-field {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+  }
+  .lp-form-label {
+    font-size: 10px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .lp-form-value { font-size: 13px; color: var(--text-primary); }
+  .lp-form-value.chip {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .lp-form-chip-mark {
+    width: 14px; height: 14px; border-radius: 4px;
+    background: var(--accent); color: white;
+    font-size: 9px; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .lp-form-button {
+    background: var(--text-primary); color: var(--bg);
+    border-radius: var(--radius);
+    padding: 9px 14px;
+    font-size: 12px; font-weight: 500;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* V3: Pin card */
+  .lp-pin {
+    background: var(--accent-bg);
+    border-radius: var(--radius-lg);
+    padding: 22px 18px;
+    text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+    height: 100%;
+  }
+  .lp-pin-label {
+    font-size: 10px; color: var(--accent-dark);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .lp-pin-code {
+    font-size: 36px; font-weight: 500;
+    color: var(--accent-dark);
+    letter-spacing: 0.1em;
+    font-family: ui-monospace, 'SF Mono', 'Menlo', monospace;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .lp-pin-status {
+    font-size: 11px; color: var(--accent-dark);
+    display: inline-flex; align-items: center; gap: 6px;
+    justify-content: center;
+  }
+  .lp-pin-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* V4: Parallel mini-chats */
+  .lp-parallel { display: flex; flex-direction: column; gap: 14px; }
+  .lp-parallel-header {
+    display: flex; justify-content: space-between;
+    align-items: baseline;
+  }
+  .lp-parallel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .lp-parallel-chat {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 12px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .lp-parallel-name {
+    font-size: 12px; font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+  .lp-parallel-topic {
+    font-size: 10px; color: var(--text-tertiary);
+    margin-top: -4px; margin-bottom: 4px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .lp-parallel-msg {
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-secondary);
+  }
+  .lp-parallel-msg.bot {
+    background: var(--accent-bg);
+    color: var(--accent-dark);
+  }
+  .lp-parallel-footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    padding-top: 2px;
+  }
+
+  /* V4: Summary card (nepoužito, ponecháno pro kompatibilitu) */
+  .lp-summary { display: flex; flex-direction: column; gap: 14px; }
+  .lp-summary-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .lp-summary-title { font-size: 13px; font-weight: 500; }
+  .lp-summary-meta { font-size: 11px; color: var(--text-tertiary); }
+  .lp-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .lp-summary-stat {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .lp-summary-stat-num { font-size: 20px; font-weight: 500; line-height: 1.1; }
+  .lp-summary-stat-label { font-size: 10px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+  .lp-summary-rows { display: flex; flex-direction: column; gap: 8px; }
+  .lp-summary-row {
+    display: grid; grid-template-columns: 135px 1fr;
+    gap: 10px; align-items: baseline;
+    font-size: 12px;
+  }
+  .lp-summary-row-label { color: var(--text-tertiary); }
+  .lp-summary-row-value { color: var(--text-primary); line-height: 1.4; }
+
+  /* Generic section */
+  .lp-section { padding: 8px 24px 48px; }
+  .lp-section-head { text-align: center; margin-bottom: 32px; }
+  .lp-section-eyebrow {
+    font-size: 12px; color: var(--text-tertiary);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .lp-section h2 {
+    font-size: 22px; max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* 3 kroky */
+  .lp-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .lp-step {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+  .lp-step-num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--accent-bg); color: var(--accent-dark);
+    font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .lp-step-title { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .lp-step-desc { font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+
+  /* Benefits */
+  .lp-benefit {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px; align-items: start;
+    padding: 16px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .lp-benefit:last-child { border-bottom: none; }
+  .lp-benefit-title { font-size: 15px; font-weight: 500; }
+  .lp-benefit-desc { font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
+
+  /* Quote */
+  .lp-quote-section {
+    padding: 48px 24px; background: var(--bg-secondary);
+    text-align: center;
+  }
+  .lp-quote {
+    font-family: ui-serif, 'Iowan Old Style', 'Palatino', Georgia, serif;
+    font-size: 22px; line-height: 1.4; font-weight: 400;
+    margin: 0 auto 16px; max-width: 560px;
+  }
+  .lp-quote-author { font-size: 13px; color: var(--text-secondary); }
+
+  /* Final CTA */
+  .lp-final { padding: 56px 24px 64px; text-align: center; }
+  .lp-final h2 { font-size: 24px; margin-bottom: 12px; }
+  .lp-final p {
+    font-size: 15px; color: var(--text-secondary);
+    margin: 0 auto 24px; max-width: 420px;
+  }
+  .lp-footer-note { font-size: 12px; color: var(--text-tertiary); margin-top: 16px; }
+
+  /* Variant visibility */
+  .variant { display: none; }
+  .variant.active { display: block; }
+
+  /* Dashboard footer */
+  .dash-footer {
+    max-width: 860px; margin: 0 auto 40px;
+    padding: 20px 24px;
+    font-size: 12px; color: var(--text-tertiary);
+    text-align: center;
+    border-top: 0.5px solid var(--border);
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    .dash-header-top { padding: 12px 16px 10px; }
+    .lp-hero h1 { font-size: 28px; }
+    .lp-hero h1.quote-hero { font-size: 24px; }
+    .lp-preview-frame { grid-template-columns: 1fr; }
+    .lp-steps { grid-template-columns: 1fr; }
+    .lp-benefit { grid-template-columns: 1fr; gap: 4px; }
+    .lp-parallel-grid { grid-template-columns: 1fr; }
+    .lp-summary-stats { grid-template-columns: repeat(3, 1fr); }
+    .variant-meta { grid-template-columns: 1fr; gap: 14px; }
+    .lp-nav-links { display: none; }
+    .dash-tab { padding: 10px 12px; font-size: 13px; gap: 8px; }
+    .dash-tab-num { width: 20px; height: 20px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="dash-header">
+  <div class="dash-header-top">
+    <div class="dash-title">
+      <div class="dash-logo">T</div>
+      <div>
+        <div class="dash-title-main">Tiny · varianty landing page</div>
+        <div class="dash-title-sub">4 návrhy UVP k revizi týmem · launch 11. 5. 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="dash-tabs-wrap">
+    <nav class="dash-tabs" id="tabs" aria-label="Přepínání variant">
+      <button class="dash-tab active" data-target="v1"><span class="dash-tab-num">1</span><span class="dash-tab-label">Individualizace</span></button>
+      <button class="dash-tab" data-target="v2"><span class="dash-tab-num">2</span><span class="dash-tab-label">Přehled</span></button>
+      <button class="dash-tab" data-target="v3"><span class="dash-tab-num">3</span><span class="dash-tab-label">Jednoduchost</span></button>
+      <button class="dash-tab" data-target="v4"><span class="dash-tab-num">4</span><span class="dash-tab-label">Citát</span></button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ VARIANT 1 — INDIVIDUALIZACE ============ -->
+<section class="variant active" id="v1">
+  <div class="variant-meta">
+    <div>
+      <div class="variant-meta-label">Hlavní úhel</div>
+      <div class="variant-meta-value">Individualizace — „naklonuj se na tolik učitelů, kolik máš žáků"</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Nejsilnější pro</div>
+      <div class="variant-meta-value">Učitelku typu Lucie — emoční hook „všem se nestihnu věnovat"</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Riziko</div>
+      <div class="variant-meta-value">Neřeší obavu „AI ve třídě" — tu rozebírá až níž</div>
+    </div>
+  </div>
+
+  <div class="lp">
+    <nav class="lp-nav">
+      <div class="lp-logo">
+        <div class="lp-logo-mark">T</div>
+        <span class="lp-logo-text">Tiny</span>
+        <span class="lp-logo-sub">/ chatboti</span>
+      </div>
+      <div class="lp-nav-links"><span>Jak to funguje</span><span>Chatboti</span><span>Pro školy</span><span>Přihlásit se</span></div>
+    </nav>
+
+    <section class="lp-hero">
+      <div class="lp-hero-badge">Nová aplikace pro učitele · květen 2026</div>
+      <h1>Hodina, ve které se každý žák dostane ke slovu.</h1>
+      <p>Chatboti Tiny vedou s každým žákem individuální rozhovor k vašemu tématu. Vy máte po hodině přehled, kdo čemu rozuměl.</p>
+      <div class="lp-cta-row">
+        <button class="lp-cta-primary">Vyzkoušet zdarma</button>
+        <span class="lp-cta-meta">Pro učitele, bez instalace, v prohlížeči.</span>
+      </div>
+    </section>
+
+    <section class="lp-preview">
+      <div class="lp-preview-frame">
+        <div>
+          <div class="lp-preview-label">Třída 7.B · 23 žáků online</div>
+          <div class="lp-preview-title">Expert: Karel IV.</div>
+          <div class="lp-preview-grid">
+            <span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span><span class="lp-preview-cell c-green"></span>
+            <span class="lp-preview-cell c-mid"></span><span class="lp-preview-cell c-mid"></span><span class="lp-preview-cell c-mid"></span><span class="lp-preview-cell c-mid"></span><span class="lp-preview-cell c-mid"></span><span class="lp-preview-cell c-mid"></span>
+            <span class="lp-preview-cell c-warn"></span><span class="lp-preview-cell c-warn"></span><span class="lp-preview-cell c-warn"></span>
+            <span class="lp-preview-cell c-idle"></span><span class="lp-preview-cell c-idle"></span><span class="lp-preview-cell c-idle"></span>
+          </div>
+        </div>
+        <div class="lp-preview-msgs">
+          <div class="lp-preview-msg"><strong>Tereza:</strong> Jak to, že se stal králem, když byl tak mladý?</div>
+          <div class="lp-preview-msg"><strong>Adam:</strong> Počkej, on vládl ve 14? Proč ho Francouzi vychovávali?</div>
+          <div class="lp-preview-msg"><strong>Pavel:</strong> A co Zlatá bula sicilská?</div>
+        </div>
+        <div class="lp-preview-legend">
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-green"></span> aktivně píše</span>
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-mid"></span> přemýšlí / delší pauza</span>
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-warn"></span> vedlejší téma</span>
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-idle"></span> offline</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Jak to funguje</div>
+        <h2>Tři kroky od přípravy ke spuštění</h2>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-step-num">1</div><div class="lp-step-title">Vyberete si chatbota</div><div class="lp-step-desc">Procvičování, brainstorming, diskuze nebo expert. Devět typů, každý s jinou rolí v hodině.</div></div>
+        <div class="lp-step"><div class="lp-step-num">2</div><div class="lp-step-title">Zadáte téma hodiny</div><div class="lp-step-desc">Jednou větou, jako kdybyste to diktovali asistentce. Tiny ví, jak rozhovor vést.</div></div>
+        <div class="lp-step"><div class="lp-step-num">3</div><div class="lp-step-title">Pustíte žákům PIN</div><div class="lp-step-desc">Každý se připojí ze svého zařízení a dostane svůj vlastní rozhovor.</div></div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Co tím získáte</div>
+        <h2>Prostor pro každého žáka</h2>
+      </div>
+      <div class="lp-benefit"><div class="lp-benefit-title">25 rozhovorů naráz</div><div class="lp-benefit-desc">Každý žák dostane svůj vlastní rozhovor ke stejnému tématu. Tempo, otázky i zpětná vazba sedí na něj — a třídu přitom dělit do skupin nemusíte.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Přehled po hodině</div><div class="lp-benefit-desc">Tiny vám shrne, kdo látku pochopil, kdo bloudil a kde se kdo zasekl. Příští hodinu víte, na co se vrátit.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Prostor pro vás</div><div class="lp-benefit-desc">Zatímco Tiny mluví se třídou, vy se můžete věnovat žákovi, který to právě potřebuje. Nebo jen na chvíli vydechnout.</div></div>
+    </section>
+
+    <section class="lp-quote-section">
+      <blockquote class="lp-quote">„Stane se ze mě 30 učitelů, kteří odpovídají žákům. Stane se ze mě 30 variant pro ty děti."</blockquote>
+      <div class="lp-quote-author">Lenka H. · učitelka 2. stupně · pilotní škola Tiny</div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Zkuste Tiny ve své další hodině.</h2>
+      <p>Registrace trvá minutu. Pro učitele zdarma, bez omezení.</p>
+      <button class="lp-cta-primary">Založit učitelský účet</button>
+      <div class="lp-footer-note">Tiny vyvíjí nezisková organizace AI dětem. Podpořeno Google.org.</div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ VARIANT 2 — PŘEHLED ============ -->
+<section class="variant" id="v2">
+  <div class="variant-meta">
+    <div>
+      <div class="variant-meta-label">Hlavní úhel</div>
+      <div class="variant-meta-value">Přehled — „poprvé vidíte, jak žáci přemýšlejí"</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Nejsilnější pro</div>
+      <div class="variant-meta-value">Učitele, kteří už AI zkusili a narazili na „nevím, co děti dělají"</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Riziko</div>
+      <div class="variant-meta-value">Může znít technicky, bez emočního náboje</div>
+    </div>
+  </div>
+
+  <div class="lp">
+    <nav class="lp-nav">
+      <div class="lp-logo">
+        <div class="lp-logo-mark">T</div>
+        <span class="lp-logo-text">Tiny</span>
+        <span class="lp-logo-sub">/ chatboti</span>
+      </div>
+      <div class="lp-nav-links"><span>Jak to funguje</span><span>Chatboti</span><span>Pro školy</span><span>Přihlásit se</span></div>
+    </nav>
+
+    <section class="lp-hero">
+      <div class="lp-hero-badge">Nová aplikace pro učitele · květen 2026</div>
+      <h1>Poprvé uvidíte, jak vaši žáci opravdu přemýšlejí.</h1>
+      <p>Tiny je vzdělávací aplikace, ve které si každý žák povídá s chatbotem k vašemu tématu — a vy sledujete všechno, co se v hodině děje.</p>
+      <div class="lp-cta-row">
+        <button class="lp-cta-primary">Vyzkoušet zdarma</button>
+        <span class="lp-cta-meta">Pro učitele, bez instalace, v prohlížeči.</span>
+      </div>
+    </section>
+
+    <section class="lp-preview">
+      <div class="lp-preview-frame">
+        <div>
+          <div class="lp-preview-label">Třída 7.B · živý přehled</div>
+          <div class="lp-preview-title" style="margin-bottom: 12px;">23 aktivních rozhovorů</div>
+          <div class="lp-status-list">
+            <div class="lp-status-item"><span class="lp-status-dot c-green"></span><span class="lp-status-name">Tereza</span><span class="lp-status-desc">píše otázku…</span></div>
+            <div class="lp-status-item"><span class="lp-status-dot c-green"></span><span class="lp-status-name">Adam</span><span class="lp-status-desc">dokončil 4 otázky</span></div>
+            <div class="lp-status-item"><span class="lp-status-dot c-mid"></span><span class="lp-status-name">Marie</span><span class="lp-status-desc">2 min bez aktivity</span></div>
+            <div class="lp-status-item"><span class="lp-status-dot c-warn"></span><span class="lp-status-name">Honza</span><span class="lp-status-desc">odbočil mimo téma</span></div>
+            <div class="lp-status-item"><span class="lp-status-dot c-green"></span><span class="lp-status-name">Pavel</span><span class="lp-status-desc">ptá se na Zlatou bulu</span></div>
+          </div>
+        </div>
+        <div class="lp-zoom">
+          <div style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 2px;">Rozhovor · Tereza</div>
+          <div class="lp-zoom-msg student"><strong style="color: var(--text-primary); font-weight: 500;">Tereza:</strong> Jak to, že se stal králem, když byl tak mladý?</div>
+          <div class="lp-zoom-msg bot">Zkus si představit situaci — jeho otec Jan Lucemburský zemřel v bitvě. Kolik mu podle tebe mohlo být?</div>
+          <div class="lp-zoom-msg student"><strong style="color: var(--text-primary); font-weight: 500;">Tereza:</strong> Asi 14? Ale co dělal ve Francii?</div>
+          <div class="lp-zoom-note"><strong>Poznámka pro další hodinu:</strong> Terezu zajímá genealogie — doplnit rodokmen.</div>
+        </div>
+        <div class="lp-preview-legend">
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-green"></span> aktivně píše</span>
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-mid"></span> přemýšlí / delší pauza</span>
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-warn"></span> vedlejší téma</span>
+          <span class="lp-legend-item"><span class="lp-legend-swatch c-idle"></span> offline</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Jak to funguje</div>
+        <h2>Připravíte hodinu, pustíte žáky, sledujete dění</h2>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-step-num">1</div><div class="lp-step-title">Připravíte hodinu</div><div class="lp-step-desc">Vyberete chatbota, zadáte téma, spustíte. Zabere to minutu.</div></div>
+        <div class="lp-step"><div class="lp-step-num">2</div><div class="lp-step-title">Žáci se připojí přes PIN</div><div class="lp-step-desc">Každý má svůj vlastní rozhovor na svém zařízení.</div></div>
+        <div class="lp-step"><div class="lp-step-num">3</div><div class="lp-step-title">Vy sledujete dění</div><div class="lp-step-desc">V reálném čase i zpětně — po hodině dostanete souhrn.</div></div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Co uvidíte</div>
+        <h2>To, co u tabule nestihnete</h2>
+      </div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Každou konverzaci</div><div class="lp-benefit-desc">Na co se kdo ptal, co pochopil, kde se zasekl. Vstoupíte do libovolného rozhovoru, napíšete poznámku nebo chatbota zastavíte.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Celou třídu naráz</div><div class="lp-benefit-desc">Panel učitele ukáže, kdo aktivně pracuje, kdo ztichl a komu by se hodila vaše pozornost.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Shrnutí po hodině</div><div class="lp-benefit-desc">Tiny vám po skončení připraví přehled — co fungovalo, kde děti nejčastěji bloudily a co si zkusit příště jinak.</div></div>
+    </section>
+
+    <section class="lp-quote-section">
+      <blockquote class="lp-quote">„Přidaná hodnota je, že vidím přímo konverzaci studentů. Podle toho můžu přizpůsobit výuku podle jejich dotazů."</blockquote>
+      <div class="lp-quote-author">Miroslav Č. · SŠ stavební · pilotní škola Tiny</div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Podívejte se, co se ve vaší třídě děje.</h2>
+      <p>Registrace trvá minutu. Pro učitele zdarma, bez omezení.</p>
+      <button class="lp-cta-primary">Založit učitelský účet</button>
+      <div class="lp-footer-note">Tiny vyvíjí nezisková organizace AI dětem. Podpořeno Google.org.</div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ VARIANT 3 — JEDNODUCHOST ============ -->
+<section class="variant" id="v3">
+  <div class="variant-meta">
+    <div>
+      <div class="variant-meta-label">Hlavní úhel</div>
+      <div class="variant-meta-value">Jednoduchost — „příprava hodiny s AI za minutu"</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Nejsilnější pro</div>
+      <div class="variant-meta-value">Skeptiky i zaneprázdněné učitele — nejnižší bariéra vstupu</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Riziko</div>
+      <div class="variant-meta-value">Působí spíš jako pomůcka pro efektivitu než jako změna výuky</div>
+    </div>
+  </div>
+
+  <div class="lp">
+    <nav class="lp-nav">
+      <div class="lp-logo">
+        <div class="lp-logo-mark">T</div>
+        <span class="lp-logo-text">Tiny</span>
+        <span class="lp-logo-sub">/ chatboti</span>
+      </div>
+      <div class="lp-nav-links"><span>Jak to funguje</span><span>Chatboti</span><span>Pro školy</span><span>Přihlásit se</span></div>
+    </nav>
+
+    <section class="lp-hero">
+      <div class="lp-hero-badge">Nová aplikace pro učitele · květen 2026</div>
+      <h1>Příprava hodiny s AI, která vám zabere minutu.</h1>
+      <p>Tiny má chatboty připravené pedagogy. Vyberete chatbota, zadáte téma, spustíte hodinu.</p>
+      <div class="lp-cta-row">
+        <button class="lp-cta-primary">Vyzkoušet zdarma</button>
+        <span class="lp-cta-meta">Pro učitele, bez instalace, v prohlížeči.</span>
+      </div>
+    </section>
+
+    <section class="lp-preview">
+      <div class="lp-preview-frame split">
+        <div>
+          <div class="lp-preview-label">Nová hodina</div>
+          <div class="lp-preview-title" style="margin-bottom: 10px;">Připraveno za 40 sekund</div>
+          <div class="lp-form">
+            <div class="lp-form-field">
+              <div class="lp-form-label">Typ chatbota</div>
+              <div class="lp-form-value chip"><span class="lp-form-chip-mark">E</span> Expert</div>
+            </div>
+            <div class="lp-form-field">
+              <div class="lp-form-label">Téma hodiny</div>
+              <div class="lp-form-value">Karel IV. — co bylo klíčové pro jeho vládu</div>
+            </div>
+            <div class="lp-form-field">
+              <div class="lp-form-label">Třída</div>
+              <div class="lp-form-value">7.B · 23 žáků</div>
+            </div>
+            <div class="lp-form-button">Spustit hodinu →</div>
+          </div>
+        </div>
+        <div class="lp-pin">
+          <div class="lp-pin-label">Žáci se připojí přes PIN</div>
+          <div class="lp-pin-code">4872</div>
+          <div class="lp-pin-status"><span class="lp-pin-dot"></span> Hodina běží</div>
+          <div style="margin-top: 14px; font-size: 11px; color: var(--accent-dark); opacity: 0.75;">tiny.school/p/4872</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Jak to funguje</div>
+        <h2>Tři kroky ke spuštění</h2>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-step-num">1</div><div class="lp-step-title">Vyberete chatbota</div><div class="lp-step-desc">Podle typu aktivity — procvičování, brainstorming, expert, diskuze.</div></div>
+        <div class="lp-step"><div class="lp-step-num">2</div><div class="lp-step-title">Napíšete téma</div><div class="lp-step-desc">Jednou větou. Tiny ví, jak rozhovor vést — prompt už za vás připravili pedagogové.</div></div>
+        <div class="lp-step"><div class="lp-step-num">3</div><div class="lp-step-title">Sdílíte PIN se třídou</div><div class="lp-step-desc">Žáci začínají pracovat. Vy sledujete dění.</div></div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Co máte hotové</div>
+        <h2>Nevymýšlíte nic od nuly</h2>
+      </div>
+      <div class="lp-benefit"><div class="lp-benefit-title">9 typů chatbotů</div><div class="lp-benefit-desc">Každý s jinou rolí v hodině — od procvičování přes diskuzi po experta na konkrétní téma. Všichni drží žáky u tématu.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Prompty od pedagogů</div><div class="lp-benefit-desc">Za každým chatbotem stojí metodika. Vy přidáte téma — didaktickou stránku jsme připravili za vás.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Metodiky a příklady</div><div class="lp-benefit-desc">Pro různé předměty a typy hodin. Inspirace, kterou si přizpůsobíte vlastní třídě.</div></div>
+    </section>
+
+    <section class="lp-quote-section">
+      <blockquote class="lp-quote">„Vzal jsem hlavní body z látky, napsal je do promptu a řekl studentům: teď si s tím chatbotem povídejte. Pro ně to bylo motivační — mohli si odpovědět na věci, které jim nebyly jasné."</blockquote>
+      <div class="lp-quote-author">Miroslav Č. · SŠ stavební · pilotní škola Tiny</div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Na spuštění stačí minuta.</h2>
+      <p>Pro učitele zdarma, bez omezení.</p>
+      <button class="lp-cta-primary">Založit učitelský účet</button>
+      <div class="lp-footer-note">Tiny vyvíjí nezisková organizace AI dětem. Podpořeno Google.org.</div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ VARIANT 4 — CITÁT HERO ============ -->
+<section class="variant" id="v4">
+  <div class="variant-meta">
+    <div>
+      <div class="variant-meta-label">Hlavní úhel</div>
+      <div class="variant-meta-value">Kombinace tří pilířů, hook přes citát pilotní učitelky</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Nejsilnější pro</div>
+      <div class="variant-meta-value">PR, newsletter, konference — citát si lidé líp zapamatují</div>
+    </div>
+    <div>
+      <div class="variant-meta-label">Riziko</div>
+      <div class="variant-meta-value">Hutnější úvod — návštěvník musí níž, aby pochopil, co Tiny dělá</div>
+    </div>
+  </div>
+
+  <div class="lp">
+    <nav class="lp-nav">
+      <div class="lp-logo">
+        <div class="lp-logo-mark">T</div>
+        <span class="lp-logo-text">Tiny</span>
+        <span class="lp-logo-sub">/ chatboti</span>
+      </div>
+      <div class="lp-nav-links"><span>Jak to funguje</span><span>Chatboti</span><span>Pro školy</span><span>Přihlásit se</span></div>
+    </nav>
+
+    <section class="lp-hero">
+      <div class="lp-hero-badge">Nová aplikace pro učitele · květen 2026</div>
+      <h1 class="quote-hero">„Stane se ze mě 30 učitelů, kteří odpovídají žákům."</h1>
+      <p>Přesně to dělá Tiny. Chatboti připravení pedagogy si povídají s každým žákem zvlášť, vy sledujete dění v reálném čase a dostanete shrnutí po hodině.</p>
+      <div class="lp-cta-row">
+        <button class="lp-cta-primary">Vyzkoušet zdarma</button>
+        <span class="lp-cta-meta">Pro učitele, bez instalace, v prohlížeči.</span>
+      </div>
+      <div style="margin-top: 20px; font-size: 12px; color: var(--text-tertiary);">Citát: Lenka H., pilotní učitelka</div>
+    </section>
+
+    <section class="lp-preview">
+      <div class="lp-preview-frame single">
+        <div class="lp-parallel">
+          <div class="lp-parallel-header">
+            <div class="lp-preview-label">Probíhá · 23 souběžných rozhovorů</div>
+            <div class="lp-preview-label">Třída 7.B · téma: Karel IV.</div>
+          </div>
+          <div class="lp-parallel-grid">
+            <div class="lp-parallel-chat">
+              <div class="lp-parallel-name">Tereza</div>
+              <div class="lp-parallel-topic">7. minuta hodiny</div>
+              <div class="lp-parallel-msg">Jak to, že se stal králem tak mladý?</div>
+              <div class="lp-parallel-msg bot">Zkus si představit situaci — jeho otec Jan Lucemburský zemřel v bitvě. Kolik mu podle tebe mohlo být?</div>
+            </div>
+            <div class="lp-parallel-chat">
+              <div class="lp-parallel-name">Adam</div>
+              <div class="lp-parallel-topic">7. minuta hodiny</div>
+              <div class="lp-parallel-msg">Proč ho vychovávali ve Francii?</div>
+              <div class="lp-parallel-msg bot">Dobrá otázka. Co myslíš, co se tím rod Lucemburků chtěl naučit?</div>
+            </div>
+            <div class="lp-parallel-chat">
+              <div class="lp-parallel-name">Marie</div>
+              <div class="lp-parallel-topic">7. minuta hodiny</div>
+              <div class="lp-parallel-msg">Můžeš mi to vysvětlit znovu? Nějak se ztrácím.</div>
+              <div class="lp-parallel-msg bot">Jasně. Zkusíme to od začátku — řekni mi, co si pamatuješ o jeho dětství.</div>
+            </div>
+          </div>
+          <div class="lp-parallel-footer">+ 20 dalších konverzací běží právě teď</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Jak to funguje</div>
+        <h2>Tři kroky od přípravy ke spuštění</h2>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="lp-step-num">1</div><div class="lp-step-title">Vyberete chatbota a téma</div><div class="lp-step-desc">Tiny má 9 typů chatbotů, každý s jinou rolí v hodině.</div></div>
+        <div class="lp-step"><div class="lp-step-num">2</div><div class="lp-step-title">Žáci se připojí přes PIN</div><div class="lp-step-desc">Každý má svůj rozhovor na svém zařízení.</div></div>
+        <div class="lp-step"><div class="lp-step-num">3</div><div class="lp-step-title">Vy sledujete hodinu</div><div class="lp-step-desc">V reálném čase i zpětně — po hodině dostanete shrnutí.</div></div>
+      </div>
+    </section>
+
+    <section class="lp-section">
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">Co vám Tiny přináší</div>
+        <h2>Na čem Tiny stojí</h2>
+      </div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Individuální rozhovor</div><div class="lp-benefit-desc">S každým žákem zvlášť — v jedné hodině, bez dělení třídy, ke stejnému tématu.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Přehled a kontrola</div><div class="lp-benefit-desc">Vidíte každou konverzaci, můžete zasáhnout, po hodině dostanete shrnutí. Učitel zůstává ve vedení.</div></div>
+      <div class="lp-benefit"><div class="lp-benefit-title">Minuta přípravy</div><div class="lp-benefit-desc">Chatboty i jejich didaktiku za vás připravili pedagogové. Vy přidáte téma a jdete do hodiny.</div></div>
+    </section>
+
+    <section class="lp-quote-section">
+      <blockquote class="lp-quote">„V klasickém chatu si budou hrát. Tady mám kontrolu. Je to cílené. Nenechá je to odbočovat."</blockquote>
+      <div class="lp-quote-author">Lucie H. · pilotní škola Tiny</div>
+    </section>
+
+    <section class="lp-final">
+      <h2>Zkuste Tiny ve své další hodině.</h2>
+      <p>Registrace trvá minutu. Pro učitele zdarma, bez omezení.</p>
+      <button class="lp-cta-primary">Založit učitelský účet</button>
+      <div class="lp-footer-note">Tiny vyvíjí nezisková organizace AI dětem. Podpořeno Google.org.</div>
+    </section>
+  </div>
+</section>
+
+<footer class="dash-footer">
+  Interní dashboard variant UVP pro Tiny. Poslední aktualizace: duben 2026 · <a href="https://tiny.school" style="color: var(--text-secondary);">tiny.school</a>
+</footer>
+
+<script>
+  (function() {
+    const tabs = document.querySelectorAll('.dash-tab');
+    const variants = document.querySelectorAll('.variant');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.target;
+        tabs.forEach(t => t.classList.toggle('active', t === tab));
+        variants.forEach(v => v.classList.toggle('active', v.id === target));
+        history.replaceState(null, '', '#' + target);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+    // Deep-link support
+    if (location.hash) {
+      const target = location.hash.slice(1);
+      const tab = document.querySelector('.dash-tab[data-target="' + target + '"]');
+      if (tab) tab.click();
+    }
+  })();
+</script>
+
+</body>
+</html>
